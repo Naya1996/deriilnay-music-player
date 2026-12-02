@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101528">
+<title>DERiiLNAY MUSIC PLAYER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ padding:20px;font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(145deg,#080d20,#202e59,#11172c)
+}
+.player{
+ width:100%;max-width:420px;padding:28px 22px;
+ background:#17213b;border:1px solid #536a9b;
+ border-radius:25px;text-align:center;
+ box-shadow:0 15px 45px #0008
+}
+.brand{color:#9eb5ff;letter-spacing:5px;font-weight:bold}
+h1{font-size:25px;margin:12px 0}
+.disc{
+ width:145px;height:145px;margin:25px auto;
+ border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#25365f 0 15%,#91aaff 16% 19%,#111a33 20% 100%);
+ border:7px solid #344875;font-size:48px
+}
+#song{font-weight:bold;overflow-wrap:anywhere}
+input[type=file]{display:none}
+.choose{
+ display:block;padding:15px;margin:22px 0;
+ background:#344f91;border-radius:13px;font-weight:bold;
+ cursor:pointer
+}
+audio{width:100%;margin:10px 0}
+.loop{
+ display:flex;align-items:center;gap:12px;
+ padding:15px;border:1px solid #52658e;
+ border-radius:12px;margin-top:12px;text-align:left
+}
+.loop input{width:22px;height:22px;accent-color:#8ca7ff}
+#status{font-size:12px;color:#a9bdff;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="player">
+ <div class="brand">DERiiLNAY</div>
+ <h1>MUSIC PLAYER</h1>
+ <div class="disc">♫</div>
+ <p id="song">Belum ada lagu</p>
+ <label class="choose" for="file">PILIH FILE MP3</label>
+ <input id="file" type="file" accept="audio/*">
+ <audio id="audio" controls></audio>
+ <label class="loop">
+  <input type="checkbox" id="repeat">
+  <span>ULANGI LAGU OTOMATIS (REPEAT)</span>
+ </label>
+ <p id="status">PLAYER SIAP</p>
+</div>
+<script>
+const file=document.getElementById('file');
+const audio=document.getElementById('audio');
+const repeat=document.getElementById('repeat');
+let oldURL=null;
+
+repeat.onchange=()=>{
+ audio.loop=repeat.checked;
+ document.getElementById('status').textContent=
+ repeat.checked?'REPEAT AKTIF':'REPEAT NONAKTIF';
+};
+
+file.onchange=()=>{
+ const song=file.files[0];
+ if(!song)return;
+ if(oldURL)URL.revokeObjectURL(oldURL);
+ oldURL=URL.createObjectURL(song);
+ audio.src=oldURL;
+ audio.loop=repeat.checked;
+ document.getElementById('song').textContent=song.name;
+ document.getElementById('status').textContent='LAGU SIAP DIPUTAR';
+};
+</script>
+</body>
+</html>
